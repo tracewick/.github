@@ -28,8 +28,8 @@ into where production time actually goes, per endpoint and per release.
 
 ### Status
 
-**Core, agent, Symfony bundle and Laravel bridge `1.0.0-rc.1` are published.** Pin candidate
-versions explicitly and read the migration notes when upgrading from 0.2.
+**Core, agent, Symfony bundle, Laravel bridge and PSR-15 middleware `1.0.0-rc.1` are published on GitHub.**
+Pin candidate versions explicitly and read the migration notes when upgrading from 0.2.
 The core supports PHP **8.2–8.5**. Sampling requires ext-excimer.
 
 The Symfony bundle supports core `^0.2 || ^1.0`. For the candidate pair, install both
@@ -41,6 +41,10 @@ review; use the documented manual configuration until it is available.
 The Laravel bridge supports Laravel 12 and 13. Pin the bridge and core candidates
 using the [Laravel installation guide](https://github.com/tracewick/laravel#installation).
 
+The [PSR-15 guide](https://github.com/tracewick/psr-15/tree/v1.0.0-rc.1#usage)
+covers HTTP middleware setup and worker lifecycles for RoadRunner, FrankenPHP
+and Swoole. Packagist publication of the PSR-15 package is pending.
+
 ### Projects
 
 | Project | Description | Status |
@@ -49,6 +53,7 @@ using the [Laravel installation guide](https://github.com/tracewick/laravel#inst
 | [tracewick/agent](https://github.com/tracewick/agent) | Recommended delivery sidecar; Linux amd64/arm64, binaries and GHCR | [1.0.0-rc.1](https://github.com/tracewick/agent/releases/tag/v1.0.0-rc.1) |
 | [tracewick/symfony-bundle](https://github.com/tracewick/symfony-bundle) | HTTP, Console and opt-in Messenger integration | [1.0.0-rc.1](https://github.com/tracewick/symfony-bundle/releases/tag/v1.0.0-rc.1) |
 | [tracewick/laravel](https://github.com/tracewick/laravel) | HTTP and opt-in Artisan, queue/Horizon and Octane profiling | [1.0.0-rc.1](https://github.com/tracewick/laravel/releases/tag/v1.0.0-rc.1) |
+| [tracewick/psr-15](https://github.com/tracewick/psr-15) | HTTP profiling middleware and worker integration examples | [1.0.0-rc.1](https://github.com/tracewick/psr-15/releases/tag/v1.0.0-rc.1) |
 | [tracewick/benchmarks](https://github.com/tracewick/benchmarks) | Reproducible overhead, accuracy, recovery and soak evidence | Published reports and raw data |
 
 Automatic OpenTelemetry trace/span correlation is deferred with no target release.
@@ -65,7 +70,8 @@ The RC releases include SBOMs and keyless signatures. Verification instructions:
 [core](https://github.com/tracewick/tracewick/blob/main/docs/verify-release.md) ·
 [agent archives and images](https://github.com/tracewick/agent/blob/main/deploy/verify-release.md) ·
 [Symfony bundle](https://github.com/tracewick/symfony-bundle/blob/main/docs/verify-release.md) ·
-[Laravel bridge](https://github.com/tracewick/laravel/blob/main/docs/verify-release.md).
+[Laravel bridge](https://github.com/tracewick/laravel/blob/main/docs/verify-release.md) ·
+[PSR-15 middleware](https://github.com/tracewick/psr-15/blob/v1.0.0-rc.1/docs/verify-release.md).
 Composer does not verify these signatures automatically. Agent RC images have versioned
 tags and do not replace the stable `latest` image.
 
@@ -77,6 +83,9 @@ tags and do not replace the stable `latest` image.
 - [Current-development campaign](https://github.com/tracewick/benchmarks/blob/main/reports/2026-11-22-development-runtime.md):
   three equal-work baseline/on pairs measured a median **+0.462% PHP CPU per request**
   at sample rate 0.1, plus recovery and real Symfony delivery checks.
+- [HTTP adapter overhead](https://github.com/tracewick/benchmarks/blob/main/reports/2026-11-27-adapter-http-overhead.md):
+  paired single-worker runs report CPU per request, RSS and latency for
+  PSR-15 on RoadRunner, FrankenPHP and Swoole, plus Symfony and Laravel HTTP.
 
 Reports record exact source pins, workloads and limitations. The campaigns use different
 revisions; these measurements are not universal overhead or leak-free guarantees.
