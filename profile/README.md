@@ -43,7 +43,9 @@ using the [Laravel installation guide](https://github.com/tracewick/laravel#inst
 
 The [PSR-15 guide](https://github.com/tracewick/psr-15/tree/v1.0.0-rc.1#usage)
 covers HTTP middleware setup and worker lifecycles for RoadRunner, FrankenPHP
-and Swoole. Packagist publication of the PSR-15 package is pending.
+and Swoole. For the candidate pair, pin `tracewick/psr-15:1.0.0-rc.1` and
+`tracewick/tracewick:1.0.0-rc.1` explicitly.
+[PSR-15 on Packagist](https://packagist.org/packages/tracewick/psr-15).
 
 ### Projects
 
